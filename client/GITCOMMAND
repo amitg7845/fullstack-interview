@@ -1,0 +1,64 @@
+1. Setup & config
+   git config --global user.name "Your Name"
+   git config --global user.email "you@example.com"
+   git config --global --list
+   git init # start new repo
+   git clone <url> # clone existing repo
+
+2. Status, add, commit
+   git status # show changed / untracked files
+   git add file.txt # add specific file
+   git add . # add all changes
+   git add -A # add all (incl. deleted)
+   git commit -m "feat: add login" # create commit
+   git commit --amend # modify last commit
+   git log # show history
+   git log --oneline # compact view
+   git log --graph --oneline --all # branch graph
+
+3. Branching & switching
+   git branch # list local branches
+   git branch -a # list all (local + remote)
+   git branch feature/login # create branch
+   git checkout feature/login # switch to branch
+   git switch feature/login # modern way
+   git checkout -b feature/login # create + switch
+   git branch -d feature/login # delete local branch
+   git branch -D feature/login # delete even if not merged
+   git push origin --delete feature/login # delete remote branch
+
+4. Merge, rebase, diff
+   git merge feature/login # merge into current branch
+   git rebase main # replay current branch on top of main
+   git rebase --abort # cancel rebase
+   git diff # changes in working dir
+   git diff --staged # staged changes
+   git diff main feature/login # between branches
+
+5. Remotes, push, pull
+   git remote -v # list remotes
+   git remote add origin <url> # add remote
+   git fetch origin # download from remote
+   git pull origin main # fetch + merge (== fetch + merge)
+   git push origin main # push to remote
+   git push -u origin main # first push + set upstream
+   git push --all origin # push all branches
+
+6. Undoing / reverting
+   git restore file.txt # discard local changes
+   git restore . # discard all working changes
+   git reset --mixed <commit> # unstage, keep changes
+   git reset --soft <commit> # keep changes staged
+   git reset --hard <commit> # DANGEROUS: erase changes
+   git revert <commit> # create new commit that undoes a commit
+
+7. Stashing (temporary work)
+   git stash # store current changes (clean working dir)
+   git stash pop # apply last stash
+   git stash list # list stashes
+   git stash drop stash@{0} # remove a stash
+
+8. Tags (releases)
+   git tag v1.0.0 # lightweight tag
+   git tag -a v1.0.0 -m "release" # annotated tag
+   git push origin --tags # push tags to remote
