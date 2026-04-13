@@ -335,15 +335,68 @@ This pattern keeps API logic re‑usable across components.
     );
     }
 
-lifting up?
-diffrance b/w props and useState?
-context api?
-usememo?
-usecallback?
-control component?
-uncontrol component?
-layzy, suspense(code spliting)
-Diff b/w previous ver of React and currect one.
+15. lifting up state ?
+    Lifting state up means moving shared state to the closest common ancestor and passing it down via props (or via Context).
+    (Parent holds shared data, passes to children via props so they stay synced.)
+    Ref. <CounterApp/>
+
+16. diffrance b/w props and useState?
+    | Aspect | Props | useState |
+    | ---------- | ---------------------------------------- | -------------------------------- |
+    | Direction | From parent → child | Owned by the component itself |
+    | Mutability | Read‑only (child should not mutate them) | Can be updated via setter (setX) |
+    | Lifetime | As long as the parent renders them | Lasts while component is mounted |
+    | Use case | Configure component, pass callbacks | Store changing internal data |
+
+17. context api?
+    Context lets you pass data deeply without props drilling.
+    Context is good for:
+    Theme, user auth, locale, persistence tokens.
+    But avoid over‑using it; prefer props for simple data.
+    Ref. App.jsx for Context API
+
+18. useMemo?
+    "Remember expensive calculations, don't redo them every time". useMemo memoizes a computed value to avoid recalculating on every render.
+
+    Use it when
+    The computation is expensive (e.g., filter/sort large lists).
+    You want to avoid repeating it on every render.
+    Ref. <MemoComponent/>
+
+19. usecallback?
+    useCallback = "Save the same button click function so child doesn't re-render"
+
+20. Control component?
+    A controlled component is one where React manages the value via state.
+    Ref. <LoginForm/>
+    Rules:
+    Always set value and onChange.
+    IMPORTANT => Do not use ref / current.value as the main source of truth.
+
+21. useRef/Uncontrolled component
+    ref.current.value = Directly read input value (bypasses React state).
+    An uncontrolled component stores its value in the DOM / ref, not in React state.
+    Best for:
+    File inputs, submit‑only inputs, cases where you don’t need change‑by‑change re‑renders.
+    function FileUploader() {
+    const fileRef = useRef(null);
+
+const handleSubmit = () => {
+const file = fileRef.current.files[0];
+uploadFile(file);
+};
+
+return (
+
+<div>
+<input type="file" ref={fileRef} />
+<button onClick={handleSubmit}>Upload</button>
+</div>
+);
+}
+
+                        layzy, suspense(code spliting)
+                        Diff b/w previous ver of React and currect one.
 
 javaScript:
 
